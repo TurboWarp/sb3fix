@@ -21,7 +21,7 @@
   },
   "homepage": "https://github.com/TurboWarp/sb3fix#readme",
   "dependencies": {
-    "@turbowarp/jszip": "^3.12.0"
+    "@turbowarp/jszip": "^4.0.0"
   },
   "devDependencies": {
     "copy-webpack-plugin": "^14.0.0",
