@@ -26,8 +26,8 @@ const isObject = (obj) => !!obj && typeof obj === 'object';
 
 /**
  * Object.hasOwn() but it works in more browsers.
- * @param {unknown} obj 
- * @param {string} property 
+ * @param {unknown} obj
+ * @param {string} property
  * @returns {boolean} true if Object.hasOwn(obj, property)
  */
 const hasOwn = (obj, property) => Object.prototype.hasOwnProperty.call(obj, property);
@@ -474,6 +474,12 @@ const fixJSON = (data, options = {}) => {
       });
     }
 
+    const currentCostume = target.currentCostume;
+    if (!Number.isInteger(currentCostume) || currentCostume < 0) {
+      log(`currentCostume was invalid; ${JSON.stringify(currentCostume)}`);
+      target.currentCostume = 0;
+    }
+
     const sounds = target.sounds;
     if (!Array.isArray(sounds)) {
       throw new Error('sounds is not an array');
@@ -569,7 +575,7 @@ const fixJSON = (data, options = {}) => {
         log(`target x was ${typeof x}: ${x}`);
         target.x = +x || 0;
       }
-  
+
       const y = target.y;
       if (typeof y !== 'number') {
         log(`target y was ${typeof y}: ${y}`);

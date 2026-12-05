@@ -1,0 +1,4 @@
+checking target 0
+checking target 1
+costumes was empty, adding empty costume
+currentCostume was invalid; -1
